@@ -18,6 +18,15 @@ import { join } from "node:path";
 
 const ENTRY = "The Hollow Sun";
 
+// The judge gate rejects names over 60 chars. Fail loudly here instead
+// of silently shipping an entry the gate would drop.
+const MAX_NAME_LENGTH = 60;
+if (ENTRY.length === 0 || ENTRY.length > MAX_NAME_LENGTH) {
+  throw new Error(
+    `Invalid final boss name: ${ENTRY.length} chars (must be 1–${MAX_NAME_LENGTH})`,
+  );
+}
+
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), ENTRY, "utf8");
